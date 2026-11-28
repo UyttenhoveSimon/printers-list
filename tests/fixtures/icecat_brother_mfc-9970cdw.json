@@ -1,0 +1,864 @@
+{
+ "msg": "OK",
+ "data": {
+  "GeneralInfo": {
+   "IcecatId": 10065683,
+   "Brand": "Brother",
+   "Title": "Brother MFC-9970CDW multifunction printer Laser A4 2400 x 600 DPI 30 ppm Wi-Fi",
+   "TitleInfo": {
+    "GeneratedIntTitle": "Brother MFC-9970CDW multifunction printer",
+    "GeneratedLocalTitle": {
+     "Value": "Brother MFC-9970CDW multifunction printer Laser A4 2400 x 600 DPI 30 ppm Wi-Fi",
+     "Language": "EN"
+    },
+    "BrandLocalTitle": {
+     "Value": "",
+     "Language": "EN"
+    }
+   },
+   "BrandPartCode": "MFC-9970CDW",
+   "GTIN": [
+    "0012502625131",
+    "012502625131",
+    "4977766696609",
+    "4977766696654",
+    "4977766696647",
+    "4977766696616",
+    "4977766695404",
+    "4977766696593",
+    "4977766696630",
+    "4977766696623",
+    "4977766680660"
+   ],
+   "Category": {
+    "CategoryID": "304",
+    "Name": {
+     "Value": "Multifunction Printers",
+     "Language": "EN"
+    }
+   }
+  },
+  "Image": {
+   "Pic500x500": "https://images.icecat.biz/img/gallery_mediums/1d5eb7de0cc4a9fef9de86820fc76bf9af5d11aa.jpg",
+   "ThumbPic": "https://images.icecat.biz/img/gallery_thumbs/11f8ff091824ba780238297d6cbc3ab6b30372dc.jpg"
+  },
+  "FeaturesGroups": [
+   {
+    "Features": [
+     {
+      "Feature": {
+       "Name": {
+        "Value": "Print resolution colour"
+       }
+      },
+      "PresentationValue": "2400 x 600 DPI"
+     },
+     {
+      "Feature": {
+       "Name": {
+        "Value": "Print technology"
+       }
+      },
+      "PresentationValue": "Laser"
+     },
+     {
+      "Feature": {
+       "Name": {
+        "Value": "Printing"
+       }
+      },
+      "PresentationValue": "Colour printing"
+     },
+     {
+      "Feature": {
+       "Name": {
+        "Value": "Duplex printing"
+       }
+      },
+      "PresentationValue": "Yes"
+     },
+     {
+      "Feature": {
+       "Name": {
+        "Value": "Maximum resolution"
+       }
+      },
+      "PresentationValue": "2400 x 600 DPI"
+     },
+     {
+      "Feature": {
+       "Name": {
+        "Value": "Print speed (black, normal quality, A4/US Letter)"
+       }
+      },
+      "PresentationValue": "30 ppm"
+     },
+     {
+      "Feature": {
+       "Name": {
+        "Value": "Print speed (colour, normal quality, A4/US Letter)"
+       }
+      },
+      "PresentationValue": "30 ppm"
+     },
+     {
+      "Feature": {
+       "Name": {
+        "Value": "Economical printing"
+       }
+      },
+      "PresentationValue": "Yes"
+     }
+    ]
+   },
+   {
+    "Features": [
+     {
+      "Feature": {
+       "Name": {
+        "Value": "Duplex copying"
+       }
+      },
+      "PresentationValue": "Yes"
+     },
+     {
+      "Feature": {
+       "Name": {
+        "Value": "Copying"
+       }
+      },
+      "PresentationValue": "Colour copying"
+     },
+     {
+      "Feature": {
+       "Name": {
+        "Value": "Copy speed (black, normal quality, A4)"
+       }
+      },
+      "PresentationValue": "30 cpm"
+     },
+     {
+      "Feature": {
+       "Name": {
+        "Value": "Copy speed (colour, normal quality, A4)"
+       }
+      },
+      "PresentationValue": "30 cpm"
+     },
+     {
+      "Feature": {
+       "Name": {
+        "Value": "Copier resize"
+       }
+      },
+      "PresentationValue": "25 - 400%"
+     },
+     {
+      "Feature": {
+       "Name": {
+        "Value": "N-in-1 copy function (N=)"
+       }
+      },
+      "PresentationValue": "2, 4"
+     }
+    ]
+   },
+   {
+    "Features": [
+     {
+      "Feature": {
+       "Name": {
+        "Value": "Duplex scanning"
+       }
+      },
+      "PresentationValue": "Yes"
+     },
+     {
+      "Feature": {
+       "Name": {
+        "Value": "Scanning"
+       }
+      },
+      "PresentationValue": "Colour scanning"
+     },
+     {
+      "Feature": {
+       "Name": {
+        "Value": "Optical scanning resolution"
+       }
+      },
+      "PresentationValue": "1200 x 2400 DPI"
+     },
+     {
+      "Feature": {
+       "Name": {
+        "Value": "Maximum scan resolution"
+       }
+      },
+      "PresentationValue": "19200 x 19200 DPI"
+     },
+     {
+      "Feature": {
+       "Name": {
+        "Value": "Scan to"
+       }
+      },
+      "PresentationValue": "E-mail, E-mail Server, File, FTP, Image, OCR, USB"
+     },
+     {
+      "Feature": {
+       "Name": {
+        "Value": "Image formats supported"
+       }
+      },
+      "PresentationValue": "BMP, JPG, TIF"
+     },
+     {
+      "Feature": {
+       "Name": {
+        "Value": "Input colour depth"
+       }
+      },
+      "PresentationValue": "48 bit"
+     }
+    ]
+   },
+   {
+    "Features": [
+     {
+      "Feature": {
+       "Name": {
+        "Value": "Duplex faxing"
+       }
+      },
+      "PresentationValue": "Yes"
+     },
+     {
+      "Feature": {
+       "Name": {
+        "Value": "Faxing"
+       }
+      },
+      "PresentationValue": "Colour faxing"
+     },
+     {
+      "Feature": {
+       "Name": {
+        "Value": "Fax transmission speed"
+       }
+      },
+      "PresentationValue": "2.5 sec/page"
+     },
+     {
+      "Feature": {
+       "Name": {
+        "Value": "Modem speed"
+       }
+      },
+      "PresentationValue": "33.6 Kbit/s"
+     },
+     {
+      "Feature": {
+       "Name": {
+        "Value": "Fax memory"
+       }
+      },
+      "PresentationValue": "500 pages"
+     },
+     {
+      "Feature": {
+       "Name": {
+        "Value": "Fax broadcasting"
+       }
+      },
+      "PresentationValue": "340 locations"
+     },
+     {
+      "Feature": {
+       "Name": {
+        "Value": "Fax delayed sending"
+       }
+      },
+      "PresentationValue": "Yes"
+     },
+     {
+      "Feature": {
+       "Name": {
+        "Value": "Fax coding methods"
+       }
+      },
+      "PresentationValue": "JBIG, JPEG, MH, MMR, MR"
+     }
+    ]
+   },
+   {
+    "Features": [
+     {
+      "Feature": {
+       "Name": {
+        "Value": "Maximum duty cycle"
+       }
+      },
+      "PresentationValue": "60000 pages per month"
+     },
+     {
+      "Feature": {
+       "Name": {
+        "Value": "Digital sender"
+       }
+      },
+      "PresentationValue": "No"
+     },
+     {
+      "Feature": {
+       "Name": {
+        "Value": "Number of print cartridges"
+       }
+      },
+      "PresentationValue": "4"
+     },
+     {
+      "Feature": {
+       "Name": {
+        "Value": "Printing colours"
+       }
+      },
+      "PresentationValue": "Black, Blue, Red, Yellow"
+     },
+     {
+      "Feature": {
+       "Name": {
+        "Value": "Page description languages"
+       }
+      },
+      "PresentationValue": "BR-Script 3, PCL 6"
+     },
+     {
+      "Feature": {
+       "Name": {
+        "Value": "All-In-One-multitasking"
+       }
+      },
+      "PresentationValue": "Yes"
+     },
+     {
+      "Feature": {
+       "Name": {
+        "Value": "Optional functions"
+       }
+      },
+      "PresentationValue": "Fax"
+     },
+     {
+      "Feature": {
+       "Name": {
+        "Value": "Country of origin"
+       }
+      },
+      "PresentationValue": "China"
+     }
+    ]
+   },
+   {
+    "Features": [
+     {
+      "Feature": {
+       "Name": {
+        "Value": "Total input capacity"
+       }
+      },
+      "PresentationValue": "300 sheets"
+     },
+     {
+      "Feature": {
+       "Name": {
+        "Value": "Total output capacity"
+       }
+      },
+      "PresentationValue": "150 sheets"
+     }
+    ]
+   },
+   {
+    "Features": [
+     {
+      "Feature": {
+       "Name": {
+        "Value": "Maximum ISO A-series paper size"
+       }
+      },
+      "PresentationValue": "A4"
+     },
+     {
+      "Feature": {
+       "Name": {
+        "Value": "Maximum print size"
+       }
+      },
+      "PresentationValue": "216 x 356 mm"
+     },
+     {
+      "Feature": {
+       "Name": {
+        "Value": "Paper tray media types"
+       }
+      },
+      "PresentationValue": "Bond paper, Envelopes, Labels, Plain paper, Recycled paper"
+     },
+     {
+      "Feature": {
+       "Name": {
+        "Value": "ISO A-series sizes (A0...A9)"
+       }
+      },
+      "PresentationValue": "A4, A5, A6"
+     }
+    ]
+   },
+   {
+    "Features": [
+     {
+      "Feature": {
+       "Name": {
+        "Value": "Standard interfaces"
+       }
+      },
+      "PresentationValue": "Ethernet, USB 2.0, Wireless LAN"
+     },
+     {
+      "Feature": {
+       "Name": {
+        "Value": "USB port"
+       }
+      },
+      "PresentationValue": "Yes"
+     },
+     {
+      "Feature": {
+       "Name": {
+        "Value": "USB 2.0 ports quantity"
+       }
+      },
+      "PresentationValue": "1"
+     }
+    ]
+   },
+   {
+    "Features": [
+     {
+      "Feature": {
+       "Name": {
+        "Value": "Wi-Fi"
+       }
+      },
+      "PresentationValue": "Yes"
+     },
+     {
+      "Feature": {
+       "Name": {
+        "Value": "Ethernet LAN"
+       }
+      },
+      "PresentationValue": "Yes"
+     },
+     {
+      "Feature": {
+       "Name": {
+        "Value": "Supported network protocols (IPv4)"
+       }
+      },
+      "PresentationValue": "ARP, RARP, BOOTP, DHCP, APIPA, WINS/NetBIOS, DNS, mDNS, LLMNR, LPR/LPD, IPP/IPPS, FTP, CIFS, TELNET, SNMPv1/v2c/v3, HTTP/HTTPS, TFTP, SMTP, ICMP, LLTD, SNTP, APOP, POP, SMTP-AUTH, SSL/TLS (IPPS, HTTPS, SMTP, POP), 802.1x"
+     },
+     {
+      "Feature": {
+       "Name": {
+        "Value": "Supported network protocols (IPv6)"
+       }
+      },
+      "PresentationValue": "NDP, RA, DNS, mDNS, LLMNR, LPR/LPD, IPP/IPPS, FTP, CIFS, TELNET Server, SNMPv1/v2c/v3, HTTP/HTTPS, TFTP, SMTP, ICMPv6, SNTP, LLTD, APOP, POP, SMTP-AUTH, SSL/TLS (IPPS, HTTPS, SMTP, POP), 802.1x"
+     },
+     {
+      "Feature": {
+       "Name": {
+        "Value": "Network printing methods"
+       }
+      },
+      "PresentationValue": "LDAP"
+     },
+     {
+      "Feature": {
+       "Name": {
+        "Value": "Authentication method"
+       }
+      },
+      "PresentationValue": "WEP 64/128-b, WPA-PSK (TKIP/AES), WPA2-PSK (AES), 802.1x (LEAP, EAP-FAST, PEAP, EAP-TLS, EAP-TTLS)"
+     }
+    ]
+   },
+   {
+    "Features": [
+     {
+      "Feature": {
+       "Name": {
+        "Value": "Maximum internal memory"
+       }
+      },
+      "PresentationValue": "512 MB"
+     },
+     {
+      "Feature": {
+       "Name": {
+        "Value": "Card reader integrated"
+       }
+      },
+      "PresentationValue": "No"
+     },
+     {
+      "Feature": {
+       "Name": {
+        "Value": "Internal memory"
+       }
+      },
+      "PresentationValue": "256 MB"
+     },
+     {
+      "Feature": {
+       "Name": {
+        "Value": "Sound pressure level (printing)"
+       }
+      },
+      "PresentationValue": "57 dB"
+     },
+     {
+      "Feature": {
+       "Name": {
+        "Value": "Sound pressure level (copying)"
+       }
+      },
+      "PresentationValue": "57 dB"
+     },
+     {
+      "Feature": {
+       "Name": {
+        "Value": "Sound power level (standby)"
+       }
+      },
+      "PresentationValue": "57 dB"
+     },
+     {
+      "Feature": {
+       "Name": {
+        "Value": "Mac compatibility"
+       }
+      },
+      "PresentationValue": "Yes"
+     }
+    ]
+   },
+   {
+    "Features": [
+     {
+      "Feature": {
+       "Name": {
+        "Value": "Market positioning"
+       }
+      },
+      "PresentationValue": "Business"
+     },
+     {
+      "Feature": {
+       "Name": {
+        "Value": "Built-in display"
+       }
+      },
+      "PresentationValue": "Yes"
+     },
+     {
+      "Feature": {
+       "Name": {
+        "Value": "Display"
+       }
+      },
+      "PresentationValue": "LCD"
+     },
+     {
+      "Feature": {
+       "Name": {
+        "Value": "Display diagonal"
+       }
+      },
+      "PresentationValue": "12.7 cm (5\")"
+     },
+     {
+      "Feature": {
+       "Name": {
+        "Value": "Touchscreen"
+       }
+      },
+      "PresentationValue": "Yes"
+     },
+     {
+      "Feature": {
+       "Name": {
+        "Value": "Control type"
+       }
+      },
+      "PresentationValue": "Touch"
+     }
+    ]
+   },
+   {
+    "Features": [
+     {
+      "Feature": {
+       "Name": {
+        "Value": "Power consumption (average operating)"
+       }
+      },
+      "PresentationValue": "615 W"
+     },
+     {
+      "Feature": {
+       "Name": {
+        "Value": "Power consumption (standby)"
+       }
+      },
+      "PresentationValue": "1.8 W"
+     },
+     {
+      "Feature": {
+       "Name": {
+        "Value": "AC input voltage"
+       }
+      },
+      "PresentationValue": "110 - 120 V"
+     },
+     {
+      "Feature": {
+       "Name": {
+        "Value": "AC input frequency"
+       }
+      },
+      "PresentationValue": "50 - 60 Hz"
+     }
+    ]
+   },
+   {
+    "Features": [
+     {
+      "Feature": {
+       "Name": {
+        "Value": "Operating relative humidity (H-H)"
+       }
+      },
+      "PresentationValue": "20 - 80%"
+     },
+     {
+      "Feature": {
+       "Name": {
+        "Value": "Operating temperature (T-T)"
+       }
+      },
+      "PresentationValue": "50 - 90.5 °F"
+     }
+    ]
+   },
+   {
+    "Features": [
+     {
+      "Feature": {
+       "Name": {
+        "Value": "Sustainability certificates"
+       }
+      },
+      "PresentationValue": "ENERGY STAR"
+     }
+    ]
+   },
+   {
+    "Features": [
+     {
+      "Feature": {
+       "Name": {
+        "Value": "Width"
+       }
+      },
+      "PresentationValue": "658 mm"
+     },
+     {
+      "Feature": {
+       "Name": {
+        "Value": "Depth"
+       }
+      },
+      "PresentationValue": "695 mm"
+     },
+     {
+      "Feature": {
+       "Name": {
+        "Value": "Height"
+       }
+      },
+      "PresentationValue": "693 mm"
+     },
+     {
+      "Feature": {
+       "Name": {
+        "Value": "Weight"
+       }
+      },
+      "PresentationValue": "27.8 kg"
+     }
+    ]
+   },
+   {
+    "Features": [
+     {
+      "Feature": {
+       "Name": {
+        "Value": "Package weight"
+       }
+      },
+      "PresentationValue": "34.9 kg"
+     }
+    ]
+   },
+   {
+    "Features": [
+     {
+      "Feature": {
+       "Name": {
+        "Value": "Drivers included"
+       }
+      },
+      "PresentationValue": "Yes"
+     }
+    ]
+   },
+   {
+    "Features": [
+     {
+      "Feature": {
+       "Name": {
+        "Value": "Pallet gross height"
+       }
+      },
+      "PresentationValue": "10.8 cm"
+     },
+     {
+      "Feature": {
+       "Name": {
+        "Value": "Pallet gross weight"
+       }
+      },
+      "PresentationValue": "59.6 kg"
+     },
+     {
+      "Feature": {
+       "Name": {
+        "Value": "Master (outer) cases per pallet"
+       }
+      },
+      "PresentationValue": "4 pc(s)"
+     },
+     {
+      "Feature": {
+       "Name": {
+        "Value": "Layers per pallet"
+       }
+      },
+      "PresentationValue": "2 pc(s)"
+     },
+     {
+      "Feature": {
+       "Name": {
+        "Value": "Products per pallet"
+       }
+      },
+      "PresentationValue": "4 pc(s)"
+     }
+    ]
+   },
+   {
+    "Features": [
+     {
+      "Feature": {
+       "Name": {
+        "Value": "Master (outer) cases per pallet layer"
+       }
+      },
+      "PresentationValue": "2 pc(s)"
+     },
+     {
+      "Feature": {
+       "Name": {
+        "Value": "Pallet type"
+       }
+      },
+      "PresentationValue": "800 x 1200 mm"
+     }
+    ]
+   },
+   {
+    "Features": [
+     {
+      "Feature": {
+       "Name": {
+        "Value": "Dimensions (WxDxH)"
+       }
+      },
+      "PresentationValue": "490 x 526 x 531 mm"
+     },
+     {
+      "Feature": {
+       "Name": {
+        "Value": "Compatible operating systems"
+       }
+      },
+      "PresentationValue": "Windows, Mac OS"
+     },
+     {
+      "Feature": {
+       "Name": {
+        "Value": "Dimensions (W x D x H) (imperial)"
+       }
+      },
+      "PresentationValue": "490.2 x 525.8 x 530.9 mm (19.3 x 20.7 x 20.9\")"
+     },
+     {
+      "Feature": {
+       "Name": {
+        "Value": "Weight (imperial)"
+       }
+      },
+      "PresentationValue": "28.5 kg (62.8 lbs)"
+     },
+     {
+      "Feature": {
+       "Name": {
+        "Value": "All-in-one functions"
+       }
+      },
+      "PresentationValue": "Copy, Fax, Print, Scan"
+     },
+     {
+      "Feature": {
+       "Name": {
+        "Value": "Colour all-in-one functions"
+       }
+      },
+      "PresentationValue": "Copy, Fax, Print, Scan"
+     },
+     {
+      "Feature": {
+       "Name": {
+        "Value": "Package dimensions (WxDxH)"
+       }
+      },
+      "PresentationValue": "699 x 663 x 706 mm"
+     }
+    ]
+   }
+  ]
+ }
+}

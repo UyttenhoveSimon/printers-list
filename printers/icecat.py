@@ -21,7 +21,9 @@ from .specs import (
     number,
     present,
     technology,
+    tidy,
     upper_bound,
+    weight,
     yes,
 )
 
@@ -101,14 +103,52 @@ def consumables(data: dict[str, Any]) -> list[dict[str, Any]]:
     return sorted(found.values(), key=lambda c: (not c["own"], c["kind"], c["code"]))
 
 
+#: inks besides black; Icecat names cyan and magenta "Blue" and "Red" on some sheets
+COLOUR_INKS = re.compile(r"\b(Cyan|Magenta|Yellow|Blue|Red)\b", re.IGNORECASE)
+#: features only a colour printer has a value for
+COLOUR_FEATURES = (
+    "Print speed (colour, normal quality, A4/US Letter)",
+    "Print speed (ISO/IEC 24734) colour",
+    "Print resolution colour",
+)
+
+
+def colour(spec: dict[str, str], title: str, supplies: list[dict[str, Any]]) -> bool:
+    """Whether the printer prints in colour.
+
+    Most sheets leave "Colour" out: when they do, any sign of colour counts,
+    since a mono printer has no colour speed, no colour inks and no "Color"
+    in its name. A stated "Colour" wins: a mono LED printer may still list
+    four cartridges (toner, drum, ...).
+    """
+    if spec.get("Colour") in {"Yes", "No"}:
+        return yes(spec.get("Colour"))
+    return (
+        bool(COLOUR_INKS.search(spec.get("Printing colours", "")))
+        or any(number(spec.get(name)) for name in COLOUR_FEATURES)
+        or "Print" in spec.get("Colour all-in-one functions", "")
+        or bool(re.search(r"\bColou?r\b", title, re.IGNORECASE))
+        or any(
+            s["own"]
+            and re.search(r"\b(Cyan|Magenta|Yellow)\b", s["name"], re.IGNORECASE)
+            for s in supplies
+        )
+    )
+
+
 def parse(data: dict[str, Any]) -> dict[str, Any]:
     """Turn an Icecat data sheet into a catalogue record."""
+    return tidy(read(data))
+
+
+def read(data: dict[str, Any]) -> dict[str, Any]:
     info = data["GeneralInfo"]
     spec = features(data)
     title = info.get("Title") or ""
     mobile = spec.get("Mobile printing technologies", "")
     duplex_mode = spec.get("Duplex printing mode", "")
     image = data.get("Image") or {}
+    supplies = consumables(data)
     return {
         "schema": SCHEMA,
         "icecat_id": info["IcecatId"],
@@ -120,11 +160,13 @@ def parse(data: dict[str, Any]) -> dict[str, Any]:
         "gtin": next(iter(info.get("GTIN") or []), None),
         "category": info["Category"]["Name"]["Value"],
         "image": image.get("Pic500x500") or image.get("ThumbPic"),
-        "technology": technology(spec.get("Print technology")),
+        "technology": technology(
+            spec.get("Print technology"), info["Category"]["Name"]["Value"], title
+        ),
         "led": spec.get("Print technology") == "LED",
         "ink_tank": yes(spec.get("Ink tank system"))
         or bool(re.search(r"EcoTank|Smart Tank|MegaTank|InkBenefit", title)),
-        "color": yes(spec.get("Colour")) or "Cyan" in spec.get("Printing colours", ""),
+        "color": colour(spec, title, supplies),
         # a manual duplex asks you to turn the stack over: not what is wanted
         "duplex_print": yes(spec.get("Duplex printing")) and duplex_mode != "Manual",
         "duplex_scan": yes(spec.get("Duplex scanning")),
@@ -177,13 +219,13 @@ def parse(data: dict[str, Any]) -> dict[str, Any]:
         "tec_kwh": decimal(
             spec.get("Energy Star Typical Electricity Consumption (TEC)")
         ),
-        "weight_kg": decimal(spec.get("Weight")),
+        "weight_kg": weight(spec.get("Weight")),
         "width_mm": decimal(spec.get("Width")),
         "depth_mm": decimal(spec.get("Depth")),
         "height_mm": decimal(spec.get("Height")),
         "cartridges": number(spec.get("Number of print cartridges")),
         "starter_yield": number(spec.get("Included cartridge capacity (black)")),
-        "consumables": consumables(data),
+        "consumables": supplies,
         "market_positioning": spec.get("Market positioning"),
         "release_date": dmy_date(info.get("ReleaseDate", "")),
         "end_of_life": dmy_date(info.get("EndOfLifeDate", "")),
