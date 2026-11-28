@@ -165,5 +165,11 @@ tests/              offline; fixtures/ holds trimmed real captures
 - A brand's "listed by its maker" is any of its readers' `listed` (or
   `covers`); a reader with `listed = None` never marks it (Epson Australia
   keeps models long gone).
+- Most Icecat sheets leave "Colour" out, and some name cyan and magenta
+  "Blue" and "Red": `icecat.colour` reads any sign of colour, but a stated
+  "Colour: No" wins (mono LED printers list four cartridges).
+- Icecat sheets mistype units: thousands with a dot ("2.400 DPI"), weights
+  in grams, widths in centimetres, noise in bels. `specs.tidy` mends or
+  drops them; portable printers really are 50-90 mm high.
 - Before adding a regional reader, read `docs/maker-sites.md`: most sites
   outside Europe were tried in November 2026.

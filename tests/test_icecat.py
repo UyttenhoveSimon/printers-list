@@ -26,7 +26,7 @@ def test_brother_dcp_l3550cdw(brother):
     assert brother["ppm_black"] == 18
     assert brother["max_paper"] == "A4"
     assert icecat.in_scope(brother) == ""
-    assert brother["schema"] == 3
+    assert brother["schema"] == icecat.SCHEMA
     assert brother["code"] == "DCP-L3550CDW"
     assert brother["paper_input"] == 250
     assert brother["paper_output"] == 150
@@ -125,3 +125,29 @@ def test_lookup_failures(status, reason):
     assert result.record is None
     assert result.reason == reason
     assert fetcher.calls[0]["UserName"] == icecat.DEMO_USER
+
+
+def test_colour_from_the_colour_speed_when_the_sheet_says_nothing():
+    """The DCP-110C's sheet has no "Colour" field, only a colour speed."""
+    record = icecat.parse(fixture_json("icecat_brother_dcp-110c.json")["data"])
+    assert record["color"] is True
+
+
+def test_colour_from_blue_and_red_inks():
+    """Icecat lists the MFC-9970CDW's toners as black, blue, red and yellow."""
+    record = icecat.parse(fixture_json("icecat_brother_mfc-9970cdw.json")["data"])
+    assert record["color"] is True
+
+
+def test_a_stated_colour_wins_over_the_cartridge_count():
+    """Synthetic: a mono LED printer with four cartridges (toner, drum...)."""
+    spec = {"Colour": "No", "Number of print cartridges": "4"}
+    assert icecat.colour(spec, "Epson AcuLaser M1400", []) is False
+
+
+def test_a_mono_printer_with_no_sign_of_colour():
+    """Synthetic: no "Colour" field, black toner only."""
+    supplies = [{"own": True, "name": "Black toner"}]
+    assert (
+        icecat.colour({"Printing colours": "Black"}, "HP LaserJet", supplies) is False
+    )

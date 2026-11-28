@@ -114,3 +114,65 @@ def test_out_of_scope():
 )
 def test_office_copier(record, copier):
     assert specs.office_copier(record) is copier
+
+
+@pytest.mark.parametrize(
+    ("text", "expected"),
+    [
+        ("2.400 x 600 DPI", 2400),
+        ("5.760 x 1.440 pixels", 5760),
+        ("1,200 sheets", 1200),
+        ("4800 x 1200 DPI", 4800),
+        ("2.7 kg", 2),
+    ],
+)
+def test_number_reads_dotted_thousands(text, expected):
+    assert specs.number(text) == expected
+
+
+def test_weight_in_grams_and_pounds():
+    assert specs.weight("820 g") == pytest.approx(0.82)
+    assert specs.weight("4.2 kg") == pytest.approx(4.2)
+    assert specs.weight("10 lbs") == pytest.approx(4.54)
+    assert specs.weight(None) is None
+
+
+def test_technology_from_the_category_or_the_name():
+    assert specs.technology(None, "Laser Printers", "") == "laser"
+    assert (
+        specs.technology(None, "Multifunction Printers", "HP OfficeJet 7110")
+        == "inkjet"
+    )
+    assert specs.technology("Colour LED") == "laser"
+    assert specs.technology("láser") == "laser"
+    assert (
+        specs.technology(None, "Multifunction Printers", "Ricoh SP 1200S") == "unknown"
+    )
+
+
+def test_tidy_mends_figures_in_the_wrong_unit():
+    """Synthetic figures, each one seen on a real Icecat sheet."""
+    record = specs.tidy(
+        {
+            "width_mm": 42.6,  # centimetres
+            "depth_mm": 0.0,
+            "height_mm": 5080.0,
+            "noise_db": 5.4,  # bels
+            "power_w": 0.7,  # standby
+            "weight_kg": 635.0,
+            "ppm_black": 0,
+            "print_dpi": 2,
+        }
+    )
+    assert record["width_mm"] == pytest.approx(426)
+    assert specs.tidy({"height_mm": 61.0})["height_mm"] == pytest.approx(61)  # portable
+    assert record["noise_db"] == pytest.approx(54)
+    for key in (
+        "depth_mm",
+        "height_mm",
+        "power_w",
+        "weight_kg",
+        "ppm_black",
+        "print_dpi",
+    ):
+        assert record[key] is None, key

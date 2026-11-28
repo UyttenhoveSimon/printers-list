@@ -1,0 +1,346 @@
+{
+ "msg": "OK",
+ "data": {
+  "GeneralInfo": {
+   "IcecatId": 124799,
+   "Brand": "Brother",
+   "Title": "Brother DCP-110C multifunction printer Inkjet A4 1200 x 6000 DPI 20 ppm",
+   "TitleInfo": {
+    "GeneratedIntTitle": "Brother DCP-110C multifunction printer",
+    "GeneratedLocalTitle": {
+     "Value": "Brother DCP-110C multifunction printer Inkjet A4 1200 x 6000 DPI 20 ppm",
+     "Language": "EN"
+    },
+    "BrandLocalTitle": {
+     "Value": "",
+     "Language": "EN"
+    }
+   },
+   "BrandPartCode": "DCP-110C",
+   "GTIN": [
+    "4977766627085"
+   ],
+   "Category": {
+    "CategoryID": "304",
+    "Name": {
+     "Value": "Multifunction Printers",
+     "Language": "EN"
+    }
+   }
+  },
+  "Image": {
+   "Pic500x500": "https://images.icecat.biz/img/gallery_mediums/65794814812f07aea7c2b8d47b29c36818234004.jpg",
+   "ThumbPic": "https://images.icecat.biz/img/gallery_thumbs/3aa0ae572bea0dd410dbd8561b56581a517d1ce6.jpg"
+  },
+  "FeaturesGroups": [
+   {
+    "Features": [
+     {
+      "Feature": {
+       "Name": {
+        "Value": "Print technology"
+       }
+      },
+      "PresentationValue": "Inkjet"
+     },
+     {
+      "Feature": {
+       "Name": {
+        "Value": "Printing"
+       }
+      },
+      "PresentationValue": "Colour printing"
+     },
+     {
+      "Feature": {
+       "Name": {
+        "Value": "Maximum resolution"
+       }
+      },
+      "PresentationValue": "1200 x 6000 DPI"
+     },
+     {
+      "Feature": {
+       "Name": {
+        "Value": "Print speed (black, normal quality, A4/US Letter)"
+       }
+      },
+      "PresentationValue": "20 ppm"
+     },
+     {
+      "Feature": {
+       "Name": {
+        "Value": "Print speed (colour, normal quality, A4/US Letter)"
+       }
+      },
+      "PresentationValue": "15 ppm"
+     }
+    ]
+   },
+   {
+    "Features": [
+     {
+      "Feature": {
+       "Name": {
+        "Value": "Copying"
+       }
+      },
+      "PresentationValue": "Colour copying"
+     },
+     {
+      "Feature": {
+       "Name": {
+        "Value": "Copy speed (black, normal quality, A4)"
+       }
+      },
+      "PresentationValue": "17 cpm"
+     },
+     {
+      "Feature": {
+       "Name": {
+        "Value": "Copy speed (colour, normal quality, A4)"
+       }
+      },
+      "PresentationValue": "11 cpm"
+     }
+    ]
+   },
+   {
+    "Features": [
+     {
+      "Feature": {
+       "Name": {
+        "Value": "Scanning"
+       }
+      },
+      "PresentationValue": "Colour scanning"
+     },
+     {
+      "Feature": {
+       "Name": {
+        "Value": "Optical scanning resolution"
+       }
+      },
+      "PresentationValue": "600 x 2400 DPI"
+     },
+     {
+      "Feature": {
+       "Name": {
+        "Value": "Greyscale levels"
+       }
+      },
+      "PresentationValue": "256"
+     }
+    ]
+   },
+   {
+    "Features": [
+     {
+      "Feature": {
+       "Name": {
+        "Value": "Faxing"
+       }
+      },
+      "PresentationValue": "No"
+     }
+    ]
+   },
+   {
+    "Features": [
+     {
+      "Feature": {
+       "Name": {
+        "Value": "Digital sender"
+       }
+      },
+      "PresentationValue": "No"
+     },
+     {
+      "Feature": {
+       "Name": {
+        "Value": "Number of print cartridges"
+       }
+      },
+      "PresentationValue": "4"
+     },
+     {
+      "Feature": {
+       "Name": {
+        "Value": "Country of origin"
+       }
+      },
+      "PresentationValue": "China"
+     }
+    ]
+   },
+   {
+    "Features": [
+     {
+      "Feature": {
+       "Name": {
+        "Value": "Total input capacity"
+       }
+      },
+      "PresentationValue": "100 sheets"
+     },
+     {
+      "Feature": {
+       "Name": {
+        "Value": "Total output capacity"
+       }
+      },
+      "PresentationValue": "25 sheets"
+     }
+    ]
+   },
+   {
+    "Features": [
+     {
+      "Feature": {
+       "Name": {
+        "Value": "Maximum ISO A-series paper size"
+       }
+      },
+      "PresentationValue": "A4"
+     },
+     {
+      "Feature": {
+       "Name": {
+        "Value": "Maximum print size"
+       }
+      },
+      "PresentationValue": "210 x 297 mm"
+     }
+    ]
+   },
+   {
+    "Features": [
+     {
+      "Feature": {
+       "Name": {
+        "Value": "Direct printing"
+       }
+      },
+      "PresentationValue": "Yes"
+     }
+    ]
+   },
+   {
+    "Features": [
+     {
+      "Feature": {
+       "Name": {
+        "Value": "Internal memory"
+       }
+      },
+      "PresentationValue": "8 MB"
+     },
+     {
+      "Feature": {
+       "Name": {
+        "Value": "Mac compatibility"
+       }
+      },
+      "PresentationValue": "Yes"
+     }
+    ]
+   },
+   {
+    "Features": [
+     {
+      "Feature": {
+       "Name": {
+        "Value": "Market positioning"
+       }
+      },
+      "PresentationValue": "Home & office"
+     }
+    ]
+   },
+   {
+    "Features": [
+     {
+      "Feature": {
+       "Name": {
+        "Value": "Width"
+       }
+      },
+      "PresentationValue": "500 mm"
+     },
+     {
+      "Feature": {
+       "Name": {
+        "Value": "Depth"
+       }
+      },
+      "PresentationValue": "440 mm"
+     },
+     {
+      "Feature": {
+       "Name": {
+        "Value": "Height"
+       }
+      },
+      "PresentationValue": "200 mm"
+     },
+     {
+      "Feature": {
+       "Name": {
+        "Value": "Weight"
+       }
+      },
+      "PresentationValue": "5.96 kg"
+     }
+    ]
+   },
+   {
+    "Features": [
+     {
+      "Feature": {
+       "Name": {
+        "Value": "Package weight"
+       }
+      },
+      "PresentationValue": "7.15 kg"
+     }
+    ]
+   },
+   {
+    "Features": [
+     {
+      "Feature": {
+       "Name": {
+        "Value": "Dimensions (WxDxH)"
+       }
+      },
+      "PresentationValue": "373 x 345 x 135 mm"
+     },
+     {
+      "Feature": {
+       "Name": {
+        "Value": "All-in-one functions"
+       }
+      },
+      "PresentationValue": "Scan"
+     },
+     {
+      "Feature": {
+       "Name": {
+        "Value": "Colour all-in-one functions"
+       }
+      },
+      "PresentationValue": "Copy, Print, Scan"
+     },
+     {
+      "Feature": {
+       "Name": {
+        "Value": "Scan speed"
+       }
+      },
+      "PresentationValue": "4 sec/page"
+     }
+    ]
+   }
+  ]
+ }
+}
