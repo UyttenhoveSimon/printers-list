@@ -10,6 +10,7 @@ sizes for large workgroups are out of scope, like Icecat's enterprise ranges.
 import re
 from typing import Any
 
+from .. import specs
 from ..fetch import Fetcher
 from ..specs import SCHEMA, decimal, number, upper_bound, whole
 from . import Candidate, pages
@@ -117,9 +118,8 @@ def specifications(spec: dict[str, str], name: str, code: str) -> dict[str, Any]
             if "Scan" in function
             else "Laser Printers",
             "workgroup": workgroup or None,
-            "technology": "laser"
-            if "Laser" in technology
-            else technology.lower() or None,
+            # "Colour LED" is filed with laser, as on Icecat
+            "technology": specs.technology(technology) if technology else None,
             "color": ("Colour" in technology or "Color" in technology)
             if technology
             else None,
