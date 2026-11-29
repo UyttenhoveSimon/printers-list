@@ -22868,7 +22868,6 @@
    },
    "8AF52A": {
     "checked": "2026-11-29",
-    "failed": true,
     "record": {}
    },
    "8D7L0A": {
@@ -23072,32 +23071,26 @@
    },
    "A58WFA": {
     "checked": "2026-11-29",
-    "failed": true,
     "record": {}
    },
    "A58WHA": {
     "checked": "2026-11-29",
-    "failed": true,
     "record": {}
    },
    "A58WKA": {
     "checked": "2026-11-29",
-    "failed": true,
     "record": {}
    },
    "A58WLA": {
     "checked": "2026-11-29",
-    "failed": true,
     "record": {}
    },
    "A58WMA": {
     "checked": "2026-11-29",
-    "failed": true,
     "record": {}
    },
    "A58WPA": {
     "checked": "2026-11-29",
-    "failed": true,
     "record": {}
    },
    "A8P79A": {
@@ -23667,7 +23660,6 @@
    },
    "8052ci": {
     "checked": "2026-11-29",
-    "failed": true,
     "record": {}
    },
    "8353ci": {
@@ -101733,8 +101725,8 @@
  },
  "report": {
   "date": "2026-11-29",
-  "lookups": 1,
-  "new": 1,
+  "lookups": 0,
+  "new": 0,
   "pending": 0,
   "sources": {
    "brother-support:ALL": {
@@ -101766,7 +101758,6 @@
     "status": "ok"
    },
    "epson-au:ALL": {
-    "detail": "0 of 1 pages failed, 1 gone, first: WF-C5890: https://www.epson.com.au/products/BusinessPrinters/WorkforcePro_WF-C5890_Specs.asp?groupid=75&grouptypeid=46: HTTP 404",
     "found": 0,
     "status": "ok"
    },
@@ -101799,7 +101790,7 @@
     "status": "ok"
    },
    "hp-shop:ALL": {
-    "detail": "7 of 7 pages failed, 0 gone, first: A58WHA: https://www.hp.com/in-en/shop/products/printers/hp-laser-mfp-323dnw-printer-a58wha-460: HTTP 500",
+    "detail": "0 of 7 pages failed, 7 gone, first: A58WHA: https://www.hp.com/in-en/shop/products/printers/hp-laser-mfp-323dnw-printer-a58wha-460: HTTP 500",
     "found": 0,
     "status": "error"
    },
@@ -101820,9 +101811,9 @@
     "status": "ok"
    },
    "kyocera:ALL": {
-    "detail": "1 of 1 pages failed, 0 gone, first: 8052ci: https://www.kyoceradocumentsolutions.eu/en/products/mfp/TASKALFA8052ci.html: HTTP 500",
+    "detail": "0 of 1 pages failed, 1 gone, first: 8052ci: https://www.kyoceradocumentsolutions.eu/en/products/mfp/TASKALFA8052ci.html: HTTP 500",
     "found": 0,
-    "status": "error"
+    "status": "ok"
    },
    "lexmark:BE": {
     "found": 570,
