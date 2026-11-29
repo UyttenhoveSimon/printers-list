@@ -29,7 +29,7 @@ from typing import Any, cast
 
 from . import icecat
 from .browser import Browser
-from .fetch import BotWallError, Fetcher, FetchError, Reader
+from .fetch import BotWallError, Fetcher, FetchError, PageGoneError, Reader
 from .sources import (
     Candidate,
     Source,
@@ -66,10 +66,30 @@ ENRICHERS: dict[str, tuple[ModuleType, ...]] = {
 ENRICH_AGAIN_AFTER = timedelta(days=90)
 #: maker pages read per run for gaps at most
 ENRICH_PAGES = 400
+#: this many pages read, all gone: the site moved, not a few stale links
+MOVED_AFTER = 5
 #: makers whose own catalogue is a source, by brand
 MAKER_SOURCES = {"Epson": "epson", "Lexmark": "lexmark"}
 #: brands Open Icecat does not carry: their makers' pages are the record
 NOT_IN_OPEN_ICECAT = frozenset({"Lexmark"})
+
+
+def enrich_outcome(
+    read: int, filled: int, failures: list[str], gone: list[str]
+) -> dict[str, Any]:
+    """A maker reader's line in the run report."""
+    # a few gone pages are stale links; every page of many gone, a move
+    moved = len(gone) == read >= MOVED_AFTER
+    broken = bool(failures) and len(failures) == read
+    outcome: dict[str, Any] = {"status": "error" if moved or broken else "ok"}
+    outcome["found"] = filled
+    if failures or gone:
+        # kept in state.json's report, so a run can be analysed afterwards
+        outcome["detail"] = (
+            f"{len(failures)} of {read} pages failed, {len(gone)} gone, "
+            f"first: {(failures or gone)[0]}"
+        )
+    return outcome
 
 
 def load(path: Path, default: dict[str, Any]) -> dict[str, Any]:
@@ -341,6 +361,39 @@ class Catalog:
                 False if lists_all else None
             )
 
+    def read_page(
+        self,
+        enricher: ModuleType,
+        reader: Reader,
+        product: dict[str, Any],
+        before: dict[str, Any] | None,
+        problems: tuple[list[str], list[str]],
+    ) -> dict[str, Any]:
+        """A maker page's cache entry; a failure goes in ``problems``."""
+        failures, gone = problems
+        key = enricher.key(product)
+        checked = self.today.isoformat()
+        try:
+            return {
+                "checked": checked,
+                "record": enricher.enrich(reader, product) or {},
+            }
+        # a page laid out unexpectedly fails alone, not the whole run
+        except (FetchError, ValueError) as error:
+            # a page its maker removed, or one that failed last run too (HP
+            # and Kyocera answer 500 for products they dropped): a stale link
+            # in the maker's list, asked again in ENRICH_AGAIN_AFTER
+            # what the page said before still holds
+            kept = {"checked": checked, "record": (before or {}).get("record", {})}
+            if isinstance(error, PageGoneError) or (before or {}).get("failed"):
+                gone.append(f"{key}: {error}")
+                logger.info(f"{enricher.NAME} {key}: {error}")
+                return kept
+            failures.append(f"{key}: {error}")
+            # a warning, so a red run's log says what each site answered
+            logger.warning(f"{enricher.NAME} {key}: {error}")
+            return kept | {"failed": True}
+
     def enrich_brand(
         self, brand: str, enricher: ModuleType, reader: Reader, report: Report
     ) -> None:
@@ -348,6 +401,7 @@ class Catalog:
         cache = self.state["caches"].setdefault(enricher.NAME, {})
         budget, filled = ENRICH_PAGES, 0
         failures: list[str] = []
+        gone: list[str] = []
         for product_id, product in self.products.items():
             key = gap_key(brand, enricher, product)
             if not key:
@@ -367,8 +421,10 @@ class Catalog:
                 logger.warning(f"{enricher.NAME}: {error}")
                 return
             entry: dict[str, Any] | None = cache.get(key)
+            # a page that failed is asked again next run, not in 90 days
             stale = (
                 entry is None
+                or entry.get("failed")
                 or self.today - date.fromisoformat(entry["checked"])
                 >= ENRICH_AGAIN_AFTER
             )
@@ -376,32 +432,18 @@ class Catalog:
                 if budget <= 0:
                     continue
                 budget -= 1
-                try:
-                    record = enricher.enrich(reader, product) or {}
-                # a page laid out unexpectedly fails alone, not the whole run
-                except (FetchError, ValueError) as error:
-                    failures.append(f"{key}: {error}")
-                    # a warning, so a red run's log says what each site answered
-                    logger.warning(f"{enricher.NAME} {key}: {error}")
-                    continue
-                entry = cache[key] = {
-                    "checked": self.today.isoformat(),
-                    "record": record,
-                }
+                entry = cache[key] = self.read_page(
+                    enricher, reader, product, entry, (failures, gone)
+                )
             if self.fill(product_id, enricher.NAME, entry["record"]):
                 filled += 1
         read = ENRICH_PAGES - budget
-        status = "error" if read and len(failures) == read else "ok"
-        outcome: dict[str, Any] = {"status": status, "found": filled}
-        if failures:
-            # kept in state.json's report, so a run can be analysed afterwards
-            outcome["detail"] = (
-                f"{len(failures)} of {read} pages failed, first: {failures[0]}"
-            )
+        outcome = enrich_outcome(read, filled, failures, gone)
         report.sources[f"{enricher.NAME}:ALL"] = outcome
         self.state["runs"][f"{enricher.NAME}:ALL"] = self.today.isoformat()
         logger.info(
             f"{enricher.NAME}: {read} pages read, {len(failures)} failed, "
+            f"{len(gone)} gone, "
             f"{filled} printers filled"
         )
 

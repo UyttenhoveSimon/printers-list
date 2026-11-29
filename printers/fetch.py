@@ -53,6 +53,21 @@ class BotWallError(FetchError):
     """The site served an anti-bot wall instead of the page."""
 
 
+class PageGoneError(FetchError):
+    """The server says the page does not exist (404 or 410)."""
+
+
+#: a page the server says is not there: a stale link, not a broken site
+GONE_STATUSES = frozenset({HTTPStatus.NOT_FOUND, HTTPStatus.GONE})
+
+
+def status_error(url: str, status: int) -> FetchError:
+    """The error for an unexpected HTTP status."""
+    if status in GONE_STATUSES:
+        return PageGoneError(f"{url}: HTTP {status}")
+    return FetchError(f"{url}: HTTP {status}")
+
+
 class Fetcher:
     def __init__(
         self,
@@ -90,7 +105,7 @@ class Fetcher:
         if response.status_code in WALL_STATUSES:
             raise BotWallError(f"{host} refused the request ({response.status_code})")
         if response.status_code != HTTPStatus.OK:
-            raise FetchError(f"{url}: HTTP {response.status_code}")
+            raise status_error(url, response.status_code)
         content_type = response.headers.get("Content-Type", "")
         if content_type.startswith("image/"):
             # hp.com answers a market without an online shop with a picture

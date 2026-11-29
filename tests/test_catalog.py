@@ -11,7 +11,7 @@ import pytest
 
 from printers import catalog as catalog_module
 from printers.catalog import Catalog
-from printers.fetch import BotWallError, FetchError
+from printers.fetch import BotWallError, FetchError, PageGoneError
 from printers.icecat import Lookup
 from printers.sources import Candidate
 from printers.specs import SCHEMA
@@ -472,9 +472,41 @@ def test_a_maker_page_that_does_not_parse_fails_alone(tmp_path, icecat, monkeypa
     outcome = report.sources["fake-support:ALL"]
     assert outcome["status"] == "error"
     assert outcome["detail"] == (
-        "1 of 1 pages failed, first: HL-L2445DW: could not convert '.13.0'"
+        "1 of 1 pages failed, 0 gone, first: HL-L2445DW: could not convert '.13.0'"
     )
     assert "3" in catalog.products
+
+
+def test_a_page_its_maker_removed_is_not_a_broken_site(tmp_path, icecat, monkeypatch):
+    """Epson Australia's sitemap linked WF-C5890's page, which answered 404."""
+    enricher = FakeEnricher(error=PageGoneError("WF-C5890_Specs.asp: HTTP 404"))
+    monkeypatch.setattr(catalog_module, "ENRICHERS", {"Brother": (enricher,)})
+    catalog, report = run(tmp_path, DAY, [index(Candidate("icecat", icecat_id=3))])
+    assert report.sources["fake-support:ALL"]["status"] == "ok"
+    # remembered as empty, so the next run does not ask again
+    assert catalog.state["caches"]["fake-support"]["HL-L2445DW"]["record"] == {}
+
+
+def test_a_page_that_fails_twice_is_a_stale_link(tmp_path, icecat, monkeypatch):
+    """HP India answered 500 for printers it dropped, on every run."""
+    enricher = FakeEnricher(error=FetchError("a58wha-460: HTTP 500"))
+    monkeypatch.setattr(catalog_module, "ENRICHERS", {"Brother": (enricher,)})
+    found = [index(Candidate("icecat", icecat_id=3))]
+    _, report = run(tmp_path, DAY, found)
+    assert report.sources["fake-support:ALL"]["status"] == "error"
+    catalog, report = run(tmp_path, DAY + timedelta(days=7), found)
+    assert report.sources["fake-support:ALL"]["status"] == "ok"
+    assert "failed" not in catalog.state["caches"]["fake-support"]["HL-L2445DW"]
+    run(tmp_path, DAY + timedelta(days=14), found)
+    assert len(enricher.calls) == 2  # not asked again for 90 days
+
+
+def test_every_page_gone_is_a_site_that_moved(tmp_path, icecat, monkeypatch):
+    enricher = FakeEnricher(error=PageGoneError("HTTP 404"))
+    monkeypatch.setattr(catalog_module, "ENRICHERS", {"Brother": (enricher,)})
+    monkeypatch.setattr(catalog_module, "MOVED_AFTER", 1)
+    _, report = run(tmp_path, DAY, [index(Candidate("icecat", icecat_id=3))])
+    assert report.sources["fake-support:ALL"]["status"] == "error"
 
 
 def epson(catalog, product_id, code, name, **fields):
