@@ -74,22 +74,33 @@ MAKER_SOURCES = {"Epson": "epson", "Lexmark": "lexmark"}
 NOT_IN_OPEN_ICECAT = frozenset({"Lexmark"})
 
 
-def enrich_outcome(
-    read: int, filled: int, failures: list[str], gone: list[str]
-) -> dict[str, Any]:
-    """A maker reader's line in the run report."""
-    # a few gone pages are stale links; every page of many gone, a move
-    moved = len(gone) == read >= MOVED_AFTER
-    broken = bool(failures) and len(failures) == read
-    outcome: dict[str, Any] = {"status": "error" if moved or broken else "ok"}
-    outcome["found"] = filled
-    if failures or gone:
-        # kept in state.json's report, so a run can be analysed afterwards
-        outcome["detail"] = (
-            f"{len(failures)} of {read} pages failed, {len(gone)} gone, "
-            f"first: {(failures or gone)[0]}"
-        )
-    return outcome
+@dataclass
+class PageProblems:
+    """What went wrong reading one maker's pages in a run."""
+
+    #: failed for the first time: the reader or the site may be broken
+    failed: list[str] = field(default_factory=list)
+    #: answered 404 or 410: removed by its maker
+    missing: list[str] = field(default_factory=list)
+    #: failed last run too: a stale link, already reported then
+    retired: list[str] = field(default_factory=list)
+
+    def outcome(self, read: int, filled: int) -> dict[str, Any]:
+        """The reader's line in the run report."""
+        fresh = read - len(self.retired)
+        # a few missing pages are stale links; every fresh one of many, a move
+        moved = len(self.missing) == fresh >= MOVED_AFTER
+        broken = bool(self.failed) and len(self.failed) == fresh
+        outcome: dict[str, Any] = {"status": "error" if moved or broken else "ok"}
+        outcome["found"] = filled
+        gone = self.missing + self.retired
+        if self.failed or gone:
+            # kept in state.json's report, so a run can be analysed afterwards
+            outcome["detail"] = (
+                f"{len(self.failed)} of {read} pages failed, {len(gone)} gone, "
+                f"first: {(self.failed or gone)[0]}"
+            )
+        return outcome
 
 
 def load(path: Path, default: dict[str, Any]) -> dict[str, Any]:
@@ -367,10 +378,9 @@ class Catalog:
         reader: Reader,
         product: dict[str, Any],
         before: dict[str, Any] | None,
-        problems: tuple[list[str], list[str]],
+        problems: PageProblems,
     ) -> dict[str, Any]:
         """A maker page's cache entry; a failure goes in ``problems``."""
-        failures, gone = problems
         key = enricher.key(product)
         checked = self.today.isoformat()
         try:
@@ -380,19 +390,22 @@ class Catalog:
             }
         # a page laid out unexpectedly fails alone, not the whole run
         except (FetchError, ValueError) as error:
+            # what the page said before still holds
+            kept = {"checked": checked, "record": (before or {}).get("record", {})}
             # a page its maker removed, or one that failed last run too (HP
             # and Kyocera answer 500 for products they dropped): a stale link
             # in the maker's list, asked again in ENRICH_AGAIN_AFTER
-            # what the page said before still holds
-            kept = {"checked": checked, "record": (before or {}).get("record", {})}
-            if isinstance(error, PageGoneError) or (before or {}).get("failed"):
-                gone.append(f"{key}: {error}")
-                logger.info(f"{enricher.NAME} {key}: {error}")
-                return kept
-            failures.append(f"{key}: {error}")
-            # a warning, so a red run's log says what each site answered
-            logger.warning(f"{enricher.NAME} {key}: {error}")
-            return kept | {"failed": True}
+            if isinstance(error, PageGoneError):
+                problems.missing.append(f"{key}: {error}")
+            elif (before or {}).get("failed"):
+                problems.retired.append(f"{key}: {error}")
+            else:
+                problems.failed.append(f"{key}: {error}")
+                # a warning, so a red run's log says what each site answered
+                logger.warning(f"{enricher.NAME} {key}: {error}")
+                return kept | {"failed": True}
+            logger.info(f"{enricher.NAME} {key}: {error}")
+            return kept
 
     def enrich_brand(
         self, brand: str, enricher: ModuleType, reader: Reader, report: Report
@@ -400,8 +413,7 @@ class Catalog:
         """One maker's pages, at most ``ENRICH_PAGES`` read, the rest cached."""
         cache = self.state["caches"].setdefault(enricher.NAME, {})
         budget, filled = ENRICH_PAGES, 0
-        failures: list[str] = []
-        gone: list[str] = []
+        problems = PageProblems()
         for product_id, product in self.products.items():
             key = gap_key(brand, enricher, product)
             if not key:
@@ -433,17 +445,17 @@ class Catalog:
                     continue
                 budget -= 1
                 entry = cache[key] = self.read_page(
-                    enricher, reader, product, entry, (failures, gone)
+                    enricher, reader, product, entry, problems
                 )
             if self.fill(product_id, enricher.NAME, entry["record"]):
                 filled += 1
         read = ENRICH_PAGES - budget
-        outcome = enrich_outcome(read, filled, failures, gone)
+        outcome = problems.outcome(read, filled)
         report.sources[f"{enricher.NAME}:ALL"] = outcome
         self.state["runs"][f"{enricher.NAME}:ALL"] = self.today.isoformat()
         logger.info(
-            f"{enricher.NAME}: {read} pages read, {len(failures)} failed, "
-            f"{len(gone)} gone, "
+            f"{enricher.NAME}: {read} pages read, {len(problems.failed)} failed, "
+            f"{len(problems.missing) + len(problems.retired)} gone, "
             f"{filled} printers filled"
         )
 

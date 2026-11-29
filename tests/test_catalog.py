@@ -501,6 +501,17 @@ def test_a_page_that_fails_twice_is_a_stale_link(tmp_path, icecat, monkeypatch):
     assert len(enricher.calls) == 2  # not asked again for 90 days
 
 
+def test_many_pages_failing_twice_are_not_a_move(tmp_path, icecat, monkeypatch):
+    """HP India: seven dead pages, the only ones read on their second run."""
+    enricher = FakeEnricher(error=FetchError("HTTP 500"))
+    monkeypatch.setattr(catalog_module, "ENRICHERS", {"Brother": (enricher,)})
+    monkeypatch.setattr(catalog_module, "MOVED_AFTER", 1)
+    found = [index(Candidate("icecat", icecat_id=3))]
+    run(tmp_path, DAY, found)
+    _, report = run(tmp_path, DAY + timedelta(days=7), found)
+    assert report.sources["fake-support:ALL"]["status"] == "ok"
+
+
 def test_every_page_gone_is_a_site_that_moved(tmp_path, icecat, monkeypatch):
     enricher = FakeEnricher(error=PageGoneError("HTTP 404"))
     monkeypatch.setattr(catalog_module, "ENRICHERS", {"Brother": (enricher,)})
