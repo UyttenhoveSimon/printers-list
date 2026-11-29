@@ -101790,9 +101790,8 @@
     "status": "ok"
    },
    "hp-shop:ALL": {
-    "detail": "0 of 7 pages failed, 7 gone, first: A58WHA: https://www.hp.com/in-en/shop/products/printers/hp-laser-mfp-323dnw-printer-a58wha-460: HTTP 500",
     "found": 0,
-    "status": "error"
+    "status": "ok"
    },
    "hp.com:DE": {
     "found": 114,
@@ -101811,7 +101810,6 @@
     "status": "ok"
    },
    "kyocera:ALL": {
-    "detail": "0 of 1 pages failed, 1 gone, first: 8052ci: https://www.kyoceradocumentsolutions.eu/en/products/mfp/TASKALFA8052ci.html: HTTP 500",
     "found": 0,
     "status": "ok"
    },
