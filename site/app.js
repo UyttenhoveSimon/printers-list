@@ -465,7 +465,8 @@ function start(payload) {
   render();
 }
 
-setLanguage(pickLanguage(storage.get("lang"), navigator.languages));
+// the static pages in other languages link here with ?lang=
+setLanguage(pickLanguage(new URLSearchParams(location.search).get("lang") || storage.get("lang"), navigator.languages));
 $("#lang").innerHTML = Object.entries(LANGUAGES).map(([k, name]) => `<option value="${k}" ${k === language() ? "selected" : ""}>${name}</option>`).join("");
 applyStrings();
 $("#count").textContent = t("loading");

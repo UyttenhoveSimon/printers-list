@@ -318,7 +318,7 @@ def test_differing_rows(page):
 
 def test_every_language_is_complete(page):
     missing = page.evaluate("async () => (await import('./i18n.js')).missingKeys()")
-    assert missing == {"fr": [], "nl": [], "de": []}
+    assert missing == {lang: [] for lang in ("fr", "nl", "de", "it", "es")}
 
 
 def test_language_is_picked_from_the_browser(page):
@@ -864,12 +864,23 @@ def test_every_language(page):
         ("fr", "Filtres"),
         ("nl", "Filters"),
         ("de", "Filter"),
+        ("it", "Filtri"),
+        ("es", "Filtros"),
         ("en", "Filters"),
     ]:
         page.select_option("#lang", lang)
         assert page.evaluate("document.documentElement.lang") == lang
         assert page.text_content("#toggle-filters") == word
         assert page.query_selector_all(".card")
+
+
+def test_a_static_page_opens_the_list_in_its_language(page, site):
+    """The Italian model pages link to ``?lang=it``."""
+    page.goto("about:blank")
+    page.goto(f"{site}?lang=it#year=all")
+    page.wait_for_selector(".card")
+    assert page.evaluate("document.documentElement.lang") == "it"
+    assert page.text_content("#toggle-filters") == "Filtri"
 
 
 @pytest.mark.skipif(bool(os.environ.get("SITE_DATA")), reason="synthetic report only")
