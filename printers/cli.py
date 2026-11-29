@@ -84,7 +84,17 @@ REFERENCES = (
     ("details.json", ("app.js",)),
     ("i18n.js", ("app.js",)),
     ("logic.js", ("app.js",)),
-    ("style.css", ("index.html", "brands/*.html", "models/*.html")),
+    # the static pages: English at the root, the other languages one level down
+    (
+        "style.css",
+        (
+            "index.html",
+            "brands/*.html",
+            "models/*.html",
+            "*/brands/*.html",
+            "*/models/*.html",
+        ),
+    ),
     ("app.js", ("index.html",)),
 )
 
@@ -101,7 +111,12 @@ def bust_caches(out: Path) -> None:
         version = hashlib.sha256((out / name).read_bytes()).hexdigest()[:10]
         for path in (p for referrer in referrers for p in sorted(out.glob(referrer))):
             text = path.read_text(encoding="utf-8")
-            for quoted in (f'"{name}"', f'"./{name}"', f'"../{name}"'):
+            for quoted in (
+                f'"{name}"',
+                f'"./{name}"',
+                f'"../{name}"',
+                f'"../../{name}"',
+            ):
                 text = text.replace(quoted, f'{quoted[:-1]}?v={version}"')
             path.write_text(text, encoding="utf-8")
 

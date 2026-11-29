@@ -40,7 +40,7 @@ I could not find an easy way to find a printer with the specs I wanted, so I bui
 - 🏢 **Office copiers apart**: imageRUNNER, TASKalfa, AltaLink, bizhub and other office copiers form their own class, hidden by default. They stay one click away.
 - ↔️ **From and to on every number**: at most 250 sheets, under 15 kg, between 20 and 30 ppm.
 - ⚖️ **Comparator**: tick up to four printers and compare them side by side, all specs or only the differences.
-- 🗣️ **International**: English, French, Dutch and German, picked from your browser.
+- 🗣️ **International**: English, French, Dutch, German, Italian and Spanish, picked from your browser; every brand and model also has a static page in each.
 - 📄 **Paginated**: 48 printers a page, so thousands of models stay fast.
 - 🆕 **New this week**: models first seen in the latest weekly run.
 - 🔗 **Shareable**: the filters, page and comparison live in the URL.

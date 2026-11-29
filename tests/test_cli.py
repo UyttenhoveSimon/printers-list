@@ -2,7 +2,7 @@ import json
 
 import pytest
 
-from printers import cli
+from printers import cli, static
 from printers.catalog import save
 
 
@@ -66,9 +66,21 @@ def test_build_writes_the_site_with_compact_records(tmp_path):
     assert '"@type": "Product"' in detail
     assert "Two-sided printing</th><td>Yes" in detail  # label from i18n.js
     assert 'href="../style.css?v=' in detail
-    sitemap = (out / "sitemap.xml").read_text()
+    assert "sitemap-fr.xml" in (out / "sitemap.xml").read_text()
+    sitemap = (out / "sitemap-en.xml").read_text()
     assert "brands/hp.html" in sitemap
     assert model in sitemap
+    assert f"printers-list/fr/{model}" in (out / "sitemap-fr.xml").read_text()
+    # the same pages in every language of the page, each pointing at the others
+    french = (out / "fr" / model).read_text()
+    assert '<html lang="fr">' in french
+    assert "Impression recto verso</th><td>Oui" in french
+    assert 'href="../../style.css?v=' in french
+    assert 'href="../../?lang=fr#q=' in french
+    assert f'hreflang="es" href="{static.SITE_URL}es/{model}"' in french
+    assert f'hreflang="x-default" href="{static.SITE_URL}{model}"' in french
+    assert "Recto verso" in (out / "fr" / "brands" / "hp.html").read_text()
+    assert (out / "es" / model).exists()
     assert 'property="og:image"' in page
     assert "printers.json" in (out / "llms.txt").read_text()
 

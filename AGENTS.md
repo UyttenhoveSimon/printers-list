@@ -42,7 +42,8 @@ commit; it only checks files git tracks, so `git add` new files first.
 ```
 printers/
   cli.py            printers update | build | check; the lean list and details.json
-  static.py         what crawlers read: head tags, JSON-LD, brand and model pages, sitemap.xml, llms.txt
+  static.py         what crawlers read: head tags, JSON-LD, brand and model pages in every
+                    language (English at the root, others under fr/, nl/...), sitemaps, llms.txt
   catalog.py        the merge: lookups cache, sightings, availability, checks, the page's data
   icecat.py         Icecat JSON lookup and data-sheet mapping, consumables
   specs.py          the record's fields, number readers, SCHEMA, cross-check rules
@@ -66,7 +67,7 @@ site/
   preview.png       the image shown when a link to the page is shared
   app.js            the DOM: panel, cards, pager, comparison, detail, sources table
   logic.js          no DOM: filters, matching, sorts, URL state, pages (unit-tested)
-  i18n.js           English, French, Dutch, German; country names from Intl
+  i18n.js           English, French, Dutch, German, Italian, Spanish; country names from Intl
 data/
   products.json     one record per product, its sightings and checks (committed)
   state.json        Icecat answers per lookup, source caches, last run per source
@@ -117,7 +118,7 @@ tests/              offline; fixtures/ holds trimmed real captures
 - **Page logic goes in `logic.js`**, not `app.js`, and gets a test in
   `tests/test_site.py`. Every control must keep passing the "every control"
   tests, which compare the page's count with one computed in Python.
-- **Every UI string goes through `i18n.js`** in all four languages;
+- **Every UI string goes through `i18n.js`** in all six languages;
   `missingKeys()` is tested to be empty.
 - **Ruff runs with `select = ["ALL"]`.** An ignore needs a reason, in
   `pyproject.toml` or on the `noqa` line.
