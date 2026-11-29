@@ -17,6 +17,7 @@ from .fetch import (
     WALL_STATUSES,
     BotWallError,
     FetchError,
+    status_error,
 )
 
 FIRST_ERROR_STATUS = 400
@@ -75,7 +76,7 @@ class Browser:
         if response.status in WALL_STATUSES:
             raise BotWallError(f"{host} refused the browser ({response.status})")
         if response.status >= FIRST_ERROR_STATUS:
-            raise FetchError(f"{url}: HTTP {response.status}")
+            raise status_error(url, response.status)
         try:
             body = response.text()
         except Exception:  # noqa: BLE001 - Chromium may evict a large or redirected body

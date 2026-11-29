@@ -4,7 +4,7 @@ import pytest
 import requests
 
 from printers.browser import Browser
-from printers.fetch import BotWallError, Fetcher, FetchError
+from printers.fetch import BotWallError, Fetcher, FetchError, PageGoneError
 
 
 class Response:
@@ -56,9 +56,16 @@ def test_an_image_instead_of_a_list_is_an_error():
         fetcher(Response(content_type="image/png")).text("https://a.example/")
 
 
+@pytest.mark.parametrize("status", [404, 410])
+def test_a_missing_page_is_gone(status):
+    with pytest.raises(PageGoneError):
+        fetcher(Response(status)).text("https://a.example/")
+
+
 def test_other_statuses_and_network_errors():
-    with pytest.raises(FetchError, match="HTTP 500"):
+    with pytest.raises(FetchError, match="HTTP 500") as raised:
         fetcher(Response(500)).text("https://a.example/")
+    assert not isinstance(raised.value, PageGoneError)
     with pytest.raises(FetchError):
         fetcher(requests.ConnectionError("reset")).text("https://a.example/")
 

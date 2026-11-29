@@ -171,5 +171,9 @@ tests/              offline; fixtures/ holds trimmed real captures
 - Icecat sheets mistype units: thousands with a dot ("2.400 DPI"), weights
   in grams, widths in centimetres, noise in bels. `specs.tidy` mends or
   drops them; portable printers really are 50-90 mm high.
+- Makers' sitemaps link products they dropped: Epson Australia answers 404,
+  HP India and Kyocera 500. A maker page that is gone (404/410), or fails on
+  two runs in a row, is cached empty for 90 days instead of failing every
+  run; only every page of five or more gone marks the reader broken.
 - Before adding a regional reader, read `docs/maker-sites.md`: most sites
   outside Europe were tried in November 2026.
