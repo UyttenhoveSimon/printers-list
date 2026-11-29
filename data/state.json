@@ -13786,7 +13786,7 @@
      "weight_kg": 177.1,
      "wifi": true
     },
-    "v": 3
+    "v": 4
    },
    "29267": {
     "code": "C11CH88403",
@@ -20794,6 +20794,10 @@
      "width_mm": 425.0
     }
    },
+   "WF-C5890": {
+    "checked": "2026-11-29",
+    "record": {}
+   },
    "WF-C878R": {
     "checked": "2026-11-16",
     "record": {
@@ -22862,6 +22866,11 @@
      "width_mm": 425.0
     }
    },
+   "8AF52A": {
+    "checked": "2026-11-29",
+    "failed": true,
+    "record": {}
+   },
    "8D7L0A": {
     "checked": "2026-11-16",
     "record": {
@@ -23060,6 +23069,36 @@
      "weight_kg": 3.42,
      "width_mm": 425.0
     }
+   },
+   "A58WFA": {
+    "checked": "2026-11-29",
+    "failed": true,
+    "record": {}
+   },
+   "A58WHA": {
+    "checked": "2026-11-29",
+    "failed": true,
+    "record": {}
+   },
+   "A58WKA": {
+    "checked": "2026-11-29",
+    "failed": true,
+    "record": {}
+   },
+   "A58WLA": {
+    "checked": "2026-11-29",
+    "failed": true,
+    "record": {}
+   },
+   "A58WMA": {
+    "checked": "2026-11-29",
+    "failed": true,
+    "record": {}
+   },
+   "A58WPA": {
+    "checked": "2026-11-29",
+    "failed": true,
+    "record": {}
    },
    "A8P79A": {
     "checked": "2026-11-16",
@@ -23625,6 +23664,11 @@
      "ppm_black": 65,
      "print_dpi": 1200
     }
+   },
+   "8052ci": {
+    "checked": "2026-11-29",
+    "failed": true,
+    "record": {}
    },
    "8353ci": {
     "checked": "2026-11-15",
@@ -55429,6 +55473,11 @@
   "icecat:13359776": {
    "checked": "2026-11-28",
    "id": 13359776,
+   "reason": ""
+  },
+  "icecat:133604624": {
+   "checked": "2026-11-29",
+   "id": 133604624,
    "reason": ""
   },
   "icecat:133608417": {
@@ -101683,9 +101732,9 @@
   }
  },
  "report": {
-  "date": "2026-11-28",
-  "lookups": 0,
-  "new": 0,
+  "date": "2026-11-29",
+  "lookups": 1,
+  "new": 1,
   "pending": 0,
   "sources": {
    "brother-support:ALL": {
@@ -101717,9 +101766,9 @@
     "status": "ok"
    },
    "epson-au:ALL": {
-    "detail": "3 of 3 pages failed, first: WF-C5890: https://www.epson.com.au/products/BusinessPrinters/WorkforcePro_WF-C5890_Specs.asp?groupid=75&grouptypeid=46: HTTP 404",
+    "detail": "0 of 1 pages failed, 1 gone, first: WF-C5890: https://www.epson.com.au/products/BusinessPrinters/WorkforcePro_WF-C5890_Specs.asp?groupid=75&grouptypeid=46: HTTP 404",
     "found": 0,
-    "status": "error"
+    "status": "ok"
    },
    "epson:BE": {
     "found": 376,
@@ -101738,7 +101787,7 @@
     "status": "ok"
    },
    "epson:GB": {
-    "found": 504,
+    "found": 505,
     "status": "ok"
    },
    "epson:IT": {
@@ -101750,7 +101799,7 @@
     "status": "ok"
    },
    "hp-shop:ALL": {
-    "detail": "7 of 7 pages failed, first: A58WHA: https://www.hp.com/in-en/shop/products/printers/hp-laser-mfp-323dnw-printer-a58wha-460: HTTP 500",
+    "detail": "7 of 7 pages failed, 0 gone, first: A58WHA: https://www.hp.com/in-en/shop/products/printers/hp-laser-mfp-323dnw-printer-a58wha-460: HTTP 500",
     "found": 0,
     "status": "error"
    },
@@ -101767,11 +101816,11 @@
     "status": "ok"
    },
    "icecat:ALL": {
-    "found": 10987,
+    "found": 10951,
     "status": "ok"
    },
    "kyocera:ALL": {
-    "detail": "1 of 1 pages failed, first: 8052ci: https://www.kyoceradocumentsolutions.eu/en/products/mfp/TASKALFA8052ci.html: HTTP 500",
+    "detail": "1 of 1 pages failed, 0 gone, first: 8052ci: https://www.kyoceradocumentsolutions.eu/en/products/mfp/TASKALFA8052ci.html: HTTP 500",
     "found": 0,
     "status": "error"
    },
@@ -101814,32 +101863,32 @@
   }
  },
  "runs": {
-  "brother-support:ALL": "2026-11-28",
-  "canon-asia:ALL": "2026-11-28",
-  "canon-uk:ALL": "2026-11-28",
-  "epson-au:ALL": "2026-11-28",
-  "epson:BE": "2026-11-28",
-  "epson:DE": "2026-11-28",
-  "epson:ES": "2026-11-28",
-  "epson:FR": "2026-11-28",
-  "epson:GB": "2026-11-28",
-  "epson:IT": "2026-11-28",
-  "epson:NL": "2026-11-28",
-  "hp-shop:ALL": "2026-11-28",
-  "hp.com:DE": "2026-11-28",
-  "hp.com:FR": "2026-11-28",
-  "hp.com:GB": "2026-11-28",
-  "icecat:ALL": "2026-11-28",
-  "kyocera:ALL": "2026-11-28",
-  "lexmark:BE": "2026-11-28",
-  "lexmark:CH": "2026-11-28",
-  "lexmark:DE": "2026-11-28",
-  "lexmark:ES": "2026-11-28",
-  "lexmark:FR": "2026-11-28",
-  "lexmark:GB": "2026-11-28",
-  "lexmark:IT": "2026-11-28",
-  "lexmark:NL": "2026-11-28",
-  "lexmark:US": "2026-11-28"
+  "brother-support:ALL": "2026-11-29",
+  "canon-asia:ALL": "2026-11-29",
+  "canon-uk:ALL": "2026-11-29",
+  "epson-au:ALL": "2026-11-29",
+  "epson:BE": "2026-11-29",
+  "epson:DE": "2026-11-29",
+  "epson:ES": "2026-11-29",
+  "epson:FR": "2026-11-29",
+  "epson:GB": "2026-11-29",
+  "epson:IT": "2026-11-29",
+  "epson:NL": "2026-11-29",
+  "hp-shop:ALL": "2026-11-29",
+  "hp.com:DE": "2026-11-29",
+  "hp.com:FR": "2026-11-29",
+  "hp.com:GB": "2026-11-29",
+  "icecat:ALL": "2026-11-29",
+  "kyocera:ALL": "2026-11-29",
+  "lexmark:BE": "2026-11-29",
+  "lexmark:CH": "2026-11-29",
+  "lexmark:DE": "2026-11-29",
+  "lexmark:ES": "2026-11-29",
+  "lexmark:FR": "2026-11-29",
+  "lexmark:GB": "2026-11-29",
+  "lexmark:IT": "2026-11-29",
+  "lexmark:NL": "2026-11-29",
+  "lexmark:US": "2026-11-29"
  },
  "started": "2026-11-15"
 }
