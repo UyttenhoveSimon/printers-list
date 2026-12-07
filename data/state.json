@@ -3212,6 +3212,27 @@
      "width_mm": 500.0
     }
    },
+   "isensysmf851cdw": {
+    "checked": "2026-12-07",
+    "record": {
+     "depth_mm": 603.0,
+     "duty_cycle": 135000,
+     "first_page_s": 8.16,
+     "height_mm": 645.0,
+     "max_paper": "A4",
+     "monthly_volume": 2000,
+     "noise_db": 53.0,
+     "paper_input": 750,
+     "paper_output": 400,
+     "power_w": 716.4,
+     "ppm_black": 43,
+     "ppm_iso": 43,
+     "print_dpi": 1200,
+     "scan_dpi": 600,
+     "weight_kg": 44.0,
+     "width_mm": 500.0
+    }
+   },
    "isensysx1238i": {
     "checked": "2026-11-15",
     "record": {}
@@ -56942,6 +56963,11 @@
    "id": 139906,
    "reason": ""
   },
+  "icecat:139989795": {
+   "checked": "2026-12-07",
+   "id": 139989795,
+   "reason": ""
+  },
   "icecat:139989928": {
    "checked": "2026-11-28",
    "id": 139989928,
@@ -57642,6 +57668,11 @@
    "id": 143418227,
    "reason": ""
   },
+  "icecat:143434213": {
+   "checked": "2026-12-07",
+   "id": 143434213,
+   "reason": ""
+  },
   "icecat:143506503": {
    "checked": "2026-11-28",
    "id": 143506503,
@@ -57856,6 +57887,21 @@
    "checked": "2026-11-15",
    "id": 144609806,
    "reason": "Enterprise range"
+  },
+  "icecat:144610507": {
+   "checked": "2026-12-07",
+   "id": 144610507,
+   "reason": ""
+  },
+  "icecat:144610611": {
+   "checked": "2026-12-07",
+   "id": 144610611,
+   "reason": ""
+  },
+  "icecat:144610765": {
+   "checked": "2026-12-07",
+   "id": 144610765,
+   "reason": ""
   },
   "icecat:144610904": {
    "checked": "2026-11-28",
@@ -58592,6 +58638,16 @@
    "id": 14653675,
    "reason": ""
   },
+  "icecat:146639171": {
+   "checked": "2026-12-07",
+   "id": 146639171,
+   "reason": ""
+  },
+  "icecat:146639185": {
+   "checked": "2026-12-07",
+   "id": 146639185,
+   "reason": ""
+  },
   "icecat:1466916": {
    "checked": "2026-11-28",
    "id": 1466916,
@@ -59287,6 +59343,16 @@
    "id": 14824801,
    "reason": ""
   },
+  "icecat:148407523": {
+   "checked": "2026-12-07",
+   "id": 148407523,
+   "reason": ""
+  },
+  "icecat:148407534": {
+   "checked": "2026-12-07",
+   "id": 148407534,
+   "reason": ""
+  },
   "icecat:148409056": {
    "checked": "2026-11-28",
    "id": 148409056,
@@ -59717,6 +59783,11 @@
    "id": 150234060,
    "reason": ""
   },
+  "icecat:150235869": {
+   "checked": "2026-12-07",
+   "id": 150235869,
+   "reason": ""
+  },
   "icecat:1505747": {
    "checked": "2026-11-28",
    "id": 1505747,
@@ -59782,6 +59853,11 @@
    "id": 15095,
    "reason": ""
   },
+  "icecat:151533207": {
+   "checked": "2026-12-07",
+   "id": 151533207,
+   "reason": ""
+  },
   "icecat:1516901": {
    "checked": "2026-11-28",
    "id": 1516901,
@@ -59810,6 +59886,11 @@
   "icecat:151929549": {
    "checked": "2026-11-28",
    "id": 151929549,
+   "reason": ""
+  },
+  "icecat:151956330": {
+   "checked": "2026-12-07",
+   "id": 151956330,
    "reason": ""
   },
   "icecat:151956332": {
@@ -59892,6 +59973,11 @@
    "id": 1522744,
    "reason": ""
   },
+  "icecat:152337412": {
+   "checked": "2026-12-07",
+   "id": 152337412,
+   "reason": ""
+  },
   "icecat:152531354": {
    "checked": "2026-11-28",
    "id": 152531354,
@@ -59910,6 +59996,11 @@
   "icecat:152610756": {
    "checked": "2026-11-28",
    "id": 152610756,
+   "reason": ""
+  },
+  "icecat:152990271": {
+   "checked": "2026-12-07",
+   "id": 152990271,
    "reason": ""
   },
   "icecat:153059": {
@@ -60240,6 +60331,11 @@
   "icecat:155468028": {
    "checked": "2026-11-28",
    "id": 155468028,
+   "reason": ""
+  },
+  "icecat:155491756": {
+   "checked": "2026-12-07",
+   "id": 155491756,
    "reason": ""
   },
   "icecat:15551669": {
@@ -60726,6 +60822,11 @@
    "checked": "2026-11-15",
    "id": 15721882,
    "reason": "Enterprise range"
+  },
+  "icecat:157309537": {
+   "checked": "2026-12-07",
+   "id": 157309537,
+   "reason": ""
   },
   "icecat:15748647": {
    "checked": "2026-11-28",
@@ -91142,6 +91243,11 @@
    "id": 73334870,
    "reason": ""
   },
+  "icecat:73353585": {
+   "checked": "2026-12-07",
+   "id": 73353585,
+   "reason": ""
+  },
   "icecat:73365209": {
    "checked": "2026-11-28",
    "id": 73365209,
@@ -101724,10 +101830,10 @@
   }
  },
  "report": {
-  "date": "2026-11-30",
-  "lookups": 0,
-  "new": 0,
-  "pending": 0,
+  "date": "2026-12-07",
+  "lookups": 18,
+  "new": 17,
+  "pending": 1,
   "sources": {
    "brother-support:ALL": {
     "found": 0,
@@ -101754,7 +101860,7 @@
     "status": "ok"
    },
    "canon-uk:ALL": {
-    "found": 0,
+    "found": 1,
     "status": "ok"
    },
    "epson-au:ALL": {
@@ -101806,7 +101912,7 @@
     "status": "ok"
    },
    "icecat:ALL": {
-    "found": 10944,
+    "found": 10858,
     "status": "ok"
    },
    "kyocera:ALL": {
@@ -101852,32 +101958,32 @@
   }
  },
  "runs": {
-  "brother-support:ALL": "2026-11-30",
-  "canon-asia:ALL": "2026-11-30",
-  "canon-uk:ALL": "2026-11-30",
-  "epson-au:ALL": "2026-11-30",
-  "epson:BE": "2026-11-30",
-  "epson:DE": "2026-11-30",
-  "epson:ES": "2026-11-30",
-  "epson:FR": "2026-11-30",
-  "epson:GB": "2026-11-30",
-  "epson:IT": "2026-11-30",
-  "epson:NL": "2026-11-30",
-  "hp-shop:ALL": "2026-11-30",
-  "hp.com:DE": "2026-11-30",
-  "hp.com:FR": "2026-11-30",
-  "hp.com:GB": "2026-11-30",
-  "icecat:ALL": "2026-11-30",
-  "kyocera:ALL": "2026-11-30",
-  "lexmark:BE": "2026-11-30",
-  "lexmark:CH": "2026-11-30",
-  "lexmark:DE": "2026-11-30",
-  "lexmark:ES": "2026-11-30",
-  "lexmark:FR": "2026-11-30",
-  "lexmark:GB": "2026-11-30",
-  "lexmark:IT": "2026-11-30",
-  "lexmark:NL": "2026-11-30",
-  "lexmark:US": "2026-11-30"
+  "brother-support:ALL": "2026-12-07",
+  "canon-asia:ALL": "2026-12-07",
+  "canon-uk:ALL": "2026-12-07",
+  "epson-au:ALL": "2026-12-07",
+  "epson:BE": "2026-12-07",
+  "epson:DE": "2026-12-07",
+  "epson:ES": "2026-12-07",
+  "epson:FR": "2026-12-07",
+  "epson:GB": "2026-12-07",
+  "epson:IT": "2026-12-07",
+  "epson:NL": "2026-12-07",
+  "hp-shop:ALL": "2026-12-07",
+  "hp.com:DE": "2026-12-07",
+  "hp.com:FR": "2026-12-07",
+  "hp.com:GB": "2026-12-07",
+  "icecat:ALL": "2026-12-07",
+  "kyocera:ALL": "2026-12-07",
+  "lexmark:BE": "2026-12-07",
+  "lexmark:CH": "2026-12-07",
+  "lexmark:DE": "2026-12-07",
+  "lexmark:ES": "2026-12-07",
+  "lexmark:FR": "2026-12-07",
+  "lexmark:GB": "2026-12-07",
+  "lexmark:IT": "2026-12-07",
+  "lexmark:NL": "2026-12-07",
+  "lexmark:US": "2026-12-07"
  },
  "started": "2026-11-15"
 }
