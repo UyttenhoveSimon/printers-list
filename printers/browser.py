@@ -21,6 +21,7 @@ from .fetch import (
 )
 
 FIRST_ERROR_STATUS = 400
+OPEN_ATTEMPTS = 3
 
 
 class Browser:
@@ -50,7 +51,17 @@ class Browser:
 
         self._engine = sync_playwright().start()
         self._browser = self._engine.chromium.launch(headless=True)
-        self._page = self._browser.new_page()
+        # Opening the first tab has a fixed 5 s limit that a cold runner
+        # sometimes misses; a second try finds Chromium warmed up.
+        for attempt in range(1, OPEN_ATTEMPTS + 1):
+            try:
+                self._page = self._browser.new_page()
+            except Exception:  # rustwright raises its own error types
+                if attempt == OPEN_ATTEMPTS:
+                    raise
+                time.sleep(attempt)
+            else:
+                break
 
     def _pause(self, url: str) -> None:
         host = urlsplit(url).netloc

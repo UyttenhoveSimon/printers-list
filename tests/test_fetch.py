@@ -1,5 +1,7 @@
 """The fetcher's reading of what a site answered; the session is a fake."""
 
+from types import SimpleNamespace
+
 import pytest
 import requests
 
@@ -112,3 +114,29 @@ def test_the_browser_falls_back_to_the_page_when_chromium_drops_the_body():
     browser = Browser(delay=0)
     browser._page = RenderedPage()  # no Chromium in unit tests
     assert browser.text("https://www.hp.com/x") == "<html>rendered</html>"
+
+
+class SlowToStartChromium:
+    """Synthetic: rustwright's browser, whose first tab misses its 5 s limit."""
+
+    def __init__(self):
+        self.calls = 0
+
+    def new_page(self):
+        self.calls += 1
+        if self.calls == 1:
+            raise TimeoutError("timed out after 5000 ms")
+        return RenderedPage()
+
+
+def test_the_browser_retries_a_first_tab_that_times_out(monkeypatch):
+    chromium = SlowToStartChromium()
+    engine = SimpleNamespace(chromium=SimpleNamespace(launch=lambda headless: chromium))
+    monkeypatch.setattr(
+        "rustwright.sync_api.sync_playwright",
+        lambda: SimpleNamespace(start=lambda: engine),
+    )
+    monkeypatch.setattr("printers.browser.time.sleep", lambda seconds: None)
+    browser = Browser(delay=0)
+    assert browser.text("https://www.hp.com/x") == "<html>rendered</html>"
+    assert chromium.calls == 2
