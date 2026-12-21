@@ -101835,9 +101835,9 @@
   }
  },
  "report": {
-  "date": "2026-12-17",
-  "lookups": 465,
-  "new": 1,
+  "date": "2026-12-21",
+  "lookups": 0,
+  "new": 0,
   "pending": 0,
   "sources": {
    "brother-support:ALL": {
@@ -101865,11 +101865,11 @@
     "status": "ok"
    },
    "canon-uk:ALL": {
-    "found": 1,
+    "found": 0,
     "status": "ok"
    },
    "epson-au:ALL": {
-    "found": 20,
+    "found": 0,
     "status": "ok"
    },
    "epson:BE": {
@@ -101917,7 +101917,7 @@
     "status": "ok"
    },
    "icecat:ALL": {
-    "found": 10859,
+    "found": 10955,
     "status": "ok"
    },
    "kyocera:ALL": {
@@ -101937,8 +101937,8 @@
     "status": "ok"
    },
    "lexmark:ES": {
-    "found": 588,
-    "status": "ok"
+    "detail": "https://www.lexmark.com/es_es/sitemap.xml: HTTP 503",
+    "status": "error"
    },
    "lexmark:FR": {
     "found": 593,
@@ -101963,32 +101963,32 @@
   }
  },
  "runs": {
-  "brother-support:ALL": "2026-12-17",
-  "canon-asia:ALL": "2026-12-17",
-  "canon-uk:ALL": "2026-12-17",
-  "epson-au:ALL": "2026-12-17",
-  "epson:BE": "2026-12-17",
-  "epson:DE": "2026-12-17",
-  "epson:ES": "2026-12-17",
-  "epson:FR": "2026-12-17",
-  "epson:GB": "2026-12-17",
-  "epson:IT": "2026-12-17",
-  "epson:NL": "2026-12-17",
-  "hp-shop:ALL": "2026-12-17",
-  "hp.com:DE": "2026-12-17",
-  "hp.com:FR": "2026-12-17",
-  "hp.com:GB": "2026-12-17",
-  "icecat:ALL": "2026-12-17",
-  "kyocera:ALL": "2026-12-17",
-  "lexmark:BE": "2026-12-17",
-  "lexmark:CH": "2026-12-17",
-  "lexmark:DE": "2026-12-17",
+  "brother-support:ALL": "2026-12-21",
+  "canon-asia:ALL": "2026-12-21",
+  "canon-uk:ALL": "2026-12-21",
+  "epson-au:ALL": "2026-12-21",
+  "epson:BE": "2026-12-21",
+  "epson:DE": "2026-12-21",
+  "epson:ES": "2026-12-21",
+  "epson:FR": "2026-12-21",
+  "epson:GB": "2026-12-21",
+  "epson:IT": "2026-12-21",
+  "epson:NL": "2026-12-21",
+  "hp-shop:ALL": "2026-12-21",
+  "hp.com:DE": "2026-12-21",
+  "hp.com:FR": "2026-12-21",
+  "hp.com:GB": "2026-12-21",
+  "icecat:ALL": "2026-12-21",
+  "kyocera:ALL": "2026-12-21",
+  "lexmark:BE": "2026-12-21",
+  "lexmark:CH": "2026-12-21",
+  "lexmark:DE": "2026-12-21",
   "lexmark:ES": "2026-12-17",
-  "lexmark:FR": "2026-12-17",
-  "lexmark:GB": "2026-12-17",
-  "lexmark:IT": "2026-12-17",
-  "lexmark:NL": "2026-12-17",
-  "lexmark:US": "2026-12-17"
+  "lexmark:FR": "2026-12-21",
+  "lexmark:GB": "2026-12-21",
+  "lexmark:IT": "2026-12-21",
+  "lexmark:NL": "2026-12-21",
+  "lexmark:US": "2026-12-21"
  },
  "started": "2026-11-15"
 }
